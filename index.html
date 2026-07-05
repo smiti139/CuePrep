@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Actual Weightage: CuePrep CBSE 12th</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --paper-edge:#E4E2DA;
+    --ink:#22252A;
+    --ink-soft:#565A62;
+    --red:#B3122B;
+    --red-soft:#F7E4E4;
+    --teal:#2B6777;
+    --teal-soft:#E3EEF0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper-edge);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:640px;
+    margin:0 auto;
+    background:var(--paper);
+    min-height:100vh;
+    box-shadow:0 0 40px rgba(0,0,0,.06);
+  }
+  .inner{padding:0 22px 60px;}
+
+  header.top{
+    padding:34px 22px 22px;
+    border-bottom:3px solid var(--ink);
+  }
+  .code-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'Courier Prime',monospace;
+    font-size:11.5px; letter-spacing:.06em; color:var(--ink-soft);
+    text-transform:uppercase; margin-bottom:16px;
+  }
+  h1{
+    font-family:'Courier Prime',monospace;
+    font-weight:700;
+    font-size:clamp(24px,6vw,32px);
+    line-height:1.2;
+    margin:0 0 10px;
+  }
+  h1 .strike{ text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness:2.5px; color:var(--ink-soft); }
+  .dek{
+    font-size:15px; line-height:1.55; color:var(--ink-soft); max-width:460px;
+  }
+
+  /* subject tabs */
+  .tabs{
+    display:flex; gap:0; margin:22px 0 0;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .tab{
+    flex:1; text-align:center; padding:12px 4px;
+    font-family:'Courier Prime',monospace; font-weight:700; font-size:12px;
+    letter-spacing:.03em; text-transform:uppercase;
+    background:none; border:none; cursor:pointer; color:var(--ink-soft);
+    border-bottom:3px solid transparent; margin-bottom:-1.5px;
+    transition:color .15s, border-color .15s;
+  }
+  .tab.active{ color:var(--red); border-bottom-color:var(--red); }
+  .tab .max{ display:block; font-size:9.5px; font-weight:400; color:var(--ink-soft); margin-top:2px;}
+
+  .subject-panel{ display:none; padding-top:20px; }
+  .subject-panel.active{ display:block; animation:rise .35s ease; }
+  @keyframes rise{ from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+
+  .blueprint-note{
+    font-size:13px; color:var(--ink-soft); line-height:1.5;
+    padding:10px 12px; background:var(--teal-soft); border-left:3px solid var(--teal);
+    margin-bottom:20px;
+  }
+
+  /* chapter row */
+  .chapter{
+    border-bottom:1px solid var(--paper-edge);
+    padding:16px 0;
+  }
+  .chapter-head{
+    display:flex; align-items:baseline; gap:8px; cursor:pointer;
+  }
+  .chapter-name{
+    font-weight:600; font-size:15.5px; flex:1;
+  }
+  .leader{
+    flex:0 0 auto; border-bottom:1.5px dotted var(--ink-soft);
+    flex-grow:1; margin:0 6px; min-width:16px; height:1px; position:relative; top:-4px;
+  }
+  .marks-badge{
+    font-family:'Courier Prime',monospace; font-weight:700; font-size:15px;
+    color:var(--red); border:2px solid var(--red); border-radius:50%;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; transform:rotate(-6deg);
+  }
+  .chapter-note{
+    font-size:13.5px; color:var(--ink-soft); margin-top:6px; line-height:1.5; padding-right:44px;
+  }
+  .try-btn{
+    margin-top:10px; background:none; border:1.5px solid var(--ink); color:var(--ink);
+    font-family:'Courier Prime',monospace; font-size:12px; font-weight:700;
+    padding:6px 12px; border-radius:4px; cursor:pointer; text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .try-btn:hover{ background:var(--ink); color:var(--paper); }
+  .mock-q{
+    display:none; margin-top:12px;
+  }
+  .mock-q.open{ display:block; animation:rise .25s ease; }
+  .q-block{
+    background:var(--red-soft);
+    border-radius:8px; padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .q-block:last-child{ margin-bottom:0; }
+  .q-block .qlabel{
+    font-family:'Courier Prime',monospace; font-size:11px; font-weight:700;
+    color:var(--red); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;
+  }
+  .q-block .qtext{ font-size:14.5px; line-height:1.55; margin-bottom:10px; }
+  .reveal-btn{
+    background:none; border:none; color:var(--red); font-weight:600; font-size:13px;
+    cursor:pointer; padding:0; text-decoration:underline;
+  }
+  .answer{ display:none; margin-top:8px; font-size:13.5px; line-height:1.55; color:var(--ink-soft);
+    border-top:1px dashed var(--ink-soft); padding-top:8px;}
+  .answer.open{ display:block; }
+
+  .capture{
+    margin-top:30px; background:var(--ink); color:var(--paper);
+    border-radius:10px; padding:22px 20px;
+  }
+  .capture h3{ font-family:'Courier Prime',monospace; font-size:16px; margin:0 0 8px; line-height:1.3;}
+  .capture p{ font-size:13.5px; color:#C9CBCE; line-height:1.55; margin:0 0 14px;}
+  .capture-form{ display:flex; gap:8px; }
+  .capture-form input{
+    flex:1; padding:11px 12px; border-radius:6px; border:none; font-size:14px;
+    font-family:'Work Sans',sans-serif;
+  }
+  .capture-form button{
+    padding:11px 16px; border-radius:6px; border:none; background:var(--red);
+    color:#fff; font-weight:700; font-size:13.5px; cursor:pointer;
+  }
+  .capture-success{ display:none; font-size:13.5px; color:#8FD9A8; margin-top:10px;}
+  .capture-success.open{ display:block; }
+
+  footer.meta{
+    margin-top:26px; font-size:11.5px; color:var(--ink-soft); line-height:1.6;
+    border-top:1px solid var(--paper-edge); padding-top:14px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet"><div class="inner">
+
+  <header class="top">
+    <div class="code-row"><span>CBSE 12 · Science</span><span>Blueprint 2025-26</span></div>
+    <h1>"These chapters matter" <span class="strike">(someone's opinion)</span></h1>
+    <p class="dek">Here's the board's own published mark distribution instead, ranked, verified across the current blueprint, no group-chat guessing. Covers Physics, Chemistry, Biology, and Maths, pick the subjects that apply to you.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-subj="phy">Physics<span class="max">/70</span></button>
+    <button class="tab" data-subj="chem">Chemistry<span class="max">/70</span></button>
+    <button class="tab" data-subj="bio">Biology<span class="max">/70</span></button>
+    <button class="tab" data-subj="math">Maths<span class="max">/80</span></button>
+  </div>
+
+  <!-- PHYSICS -->
+  <div class="subject-panel active" id="panel-phy">
+    <div class="blueprint-note">Theory paper: 70 marks across 9 units. These four units cover 54 of those 70 marks.</div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('phy1')">
+        <div class="chapter-name">Modern Physics: Dual Nature, Atoms &amp; Nuclei, Semiconductors</div>
+        <div class="leader"></div><div class="marks-badge">19</div>
+      </div>
+      <div class="chapter-note">Three chapters, mostly formula and concept based, with the highest combined weight in the whole paper and the least numerically messy content.</div>
+      <button class="try-btn" onclick="toggleQ('phy1')">Try a question</button>
+      <div class="mock-q" id="phy1">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">The work function of a metal is 2.14 eV. Find the threshold frequency for photoelectric emission. (h = 6.63×10⁻³⁴ Js, 1 eV = 1.6×10⁻¹⁹ J)</div>
+          <button class="reveal-btn" onclick="toggleAns('phy1a1')">Show answer</button>
+          <div class="answer" id="phy1a1">ν₀ = W₀/h = (2.14 × 1.6×10⁻¹⁹)/(6.63×10⁻³⁴) ≈ 5.16 × 10¹⁴ Hz</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Calculate the radius of the second Bohr orbit of a hydrogen atom. (r₁ = 0.529 Å)</div>
+          <button class="reveal-btn" onclick="toggleAns('phy1a2')">Show answer</button>
+          <div class="answer" id="phy1a2">rₙ = n² × 0.529 Å. For n=2: r₂ = 4 × 0.529 = 2.116 Å</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">The energy gap of a semiconductor is 1.1 eV. Calculate the maximum wavelength of light it can absorb.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy1a3')">Show answer</button>
+          <div class="answer" id="phy1a3">λ = hc/E = (6.63×10⁻³⁴ × 3×10⁸)/(1.1 × 1.6×10⁻¹⁹) ≈ 1.13×10⁻⁶ m ≈ 1130 nm</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('phy2')">
+        <div class="chapter-name">Optics: Ray &amp; Wave</div>
+        <div class="leader"></div><div class="marks-badge">14</div>
+      </div>
+      <div class="chapter-note">Single biggest individual unit. Ray diagrams and lens or mirror derivations are near-guaranteed, and arrows and labels get you marks even on a shaky numerical.</div>
+      <button class="try-btn" onclick="toggleQ('phy2')">Try a question</button>
+      <div class="mock-q" id="phy2">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">A convex lens of focal length 20 cm forms a real image 3 times the size of the object. Find the object distance.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy2a1')">Show answer</button>
+          <div class="answer" id="phy2a1">m = -v/u = -3 → v = -3u (real, inverted). Using 1/v - 1/u = 1/f: 1/(-3u) - 1/u = 1/20 → u = -80/3 ≈ -26.7 cm</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">A prism of angle 60° produces a minimum deviation of 40°. Find the refractive index of the prism material.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy2a2')">Show answer</button>
+          <div class="answer" id="phy2a2">μ = sin[(A+Dm)/2] / sin(A/2) = sin50°/sin30° ≈ 0.766/0.5 = 1.53</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">In Young's double slit experiment, slits are 0.5 mm apart and the screen is 1 m away. If wavelength is 500 nm, find the fringe width.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy2a3')">Show answer</button>
+          <div class="answer" id="phy2a3">β = λD/d = (500×10⁻⁹ × 1)/(0.5×10⁻³) = 1×10⁻³ m = 1 mm</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('phy3')">
+        <div class="chapter-name">Magnetism &amp; Electromagnetic Induction</div>
+        <div class="leader"></div><div class="marks-badge">11</div>
+      </div>
+      <div class="chapter-note">Galvanometer, transformer, and cyclotron diagrams reappear across years: the same 3 to 4 diagrams, just with different numbers.</div>
+      <button class="try-btn" onclick="toggleQ('phy3')">Try a question</button>
+      <div class="mock-q" id="phy3">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">A circular coil of 50 turns and radius 4 cm carries a current of 2A. Calculate its magnetic moment.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy3a1')">Show answer</button>
+          <div class="answer" id="phy3a1">M = NIA = 50 × 2 × π(0.04)² ≈ 0.503 A·m²</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">A coil of 100 turns and area 0.02 m² is rotated in a magnetic field of 0.5 T at 50 rev/s. Find the peak EMF induced.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy3a2')">Show answer</button>
+          <div class="answer" id="phy3a2">ε₀ = NBAω, where ω = 2π×50 ≈ 314.16 rad/s. ε₀ = 100 × 0.5 × 0.02 × 314.16 ≈ 314.2 V</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">A magnetic dipole of moment 2 A·m² is placed in a uniform field of 0.3 T at 30° to the field. Find the torque on it.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy3a3')">Show answer</button>
+          <div class="answer" id="phy3a3">τ = MB sinθ = 2 × 0.3 × sin30° = 0.6 × 0.5 = 0.3 N·m</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('phy4')">
+        <div class="chapter-name">Electrostatics</div>
+        <div class="leader"></div><div class="marks-badge">10</div>
+      </div>
+      <div class="chapter-note">Gauss's law and capacitor circuits are the two recurring question types, and both patterns are worth mastering, not just one.</div>
+      <button class="try-btn" onclick="toggleQ('phy4')">Try a question</button>
+      <div class="mock-q" id="phy4">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Two point charges +4μC and −4μC are placed 10 cm apart. Find the electric field at the midpoint between them.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy4a1')">Show answer</button>
+          <div class="answer" id="phy4a1">Fields from both charges point the same direction at midpoint (r=5cm each): E = 2 × kq/r² = 2 × (9×10⁹ × 4×10⁻⁶)/(0.05)² ≈ 2.88×10⁷ N/C</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Three capacitors of 2μF, 3μF, and 6μF are connected in series. Find the equivalent capacitance.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy4a2')">Show answer</button>
+          <div class="answer" id="phy4a2">1/Ceq = 1/2 + 1/3 + 1/6 = 6/6 = 1 → Ceq = 1 μF</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">A charge of 8.85×10⁻⁸ C is placed at the centre of a cube. Find the electric flux through one face of the cube.</div>
+          <button class="reveal-btn" onclick="toggleAns('phy4a3')">Show answer</button>
+          <div class="answer" id="phy4a3">Total flux = q/ε₀ = 8.85×10⁻⁸/8.85×10⁻¹² = 1×10⁴ N·m²/C. By symmetry, one face gets 1/6th: ≈ 1666.7 N·m²/C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="subject-panel" id="panel-chem">
+    <div class="blueprint-note">Theory paper: 70 marks. These four chapters cover 31 of those 70 marks, the most concentrated cluster in Chemistry.</div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('chem1')">
+        <div class="chapter-name">Electrochemistry</div>
+        <div class="leader"></div><div class="marks-badge">9</div>
+      </div>
+      <div class="chapter-note">Nernst equation and cell EMF numericals show up almost every year in some form.</div>
+      <button class="try-btn" onclick="toggleQ('chem1')">Try a question</button>
+      <div class="mock-q" id="chem1">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Calculate the EMF of the cell Zn | Zn²⁺(1M) || Cu²⁺(1M) | Cu, given E°(Zn²⁺/Zn) = −0.76V, E°(Cu²⁺/Cu) = +0.34V.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem1a1')">Show answer</button>
+          <div class="answer" id="chem1a1">E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">The molar conductivity of 0.01 M acetic acid is 48.15 S cm² mol⁻¹, and at infinite dilution it is 390.7 S cm² mol⁻¹. Find its degree of dissociation.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem1a2')">Show answer</button>
+          <div class="answer" id="chem1a2">α = Λm / Λm° = 48.15 / 390.7 ≈ 0.123, or about 12.3%</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Calculate the EMF at 298K for Ni(s)|Ni²⁺(0.01M)||Ag⁺(0.1M)|Ag(s), given E°cell = 1.05V, n = 2.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem1a3')">Show answer</button>
+          <div class="answer" id="chem1a3">E = E° − (0.059/n)log([Ni²⁺]/[Ag⁺]²) = 1.05 − (0.0295)log(0.01/0.01) = 1.05 − 0 = 1.05 V</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('chem2')">
+        <div class="chapter-name">Aldehydes, Ketones &amp; Carboxylic Acids</div>
+        <div class="leader"></div><div class="marks-badge">8</div>
+      </div>
+      <div class="chapter-note">Reactivity-ordering and named-reaction questions dominate here. It's pattern based, not memorization heavy, once the trend clicks.</div>
+      <button class="try-btn" onclick="toggleQ('chem2')">Try a question</button>
+      <div class="mock-q" id="chem2">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Arrange in increasing order of reactivity towards nucleophilic addition: acetaldehyde, acetone, benzaldehyde.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem2a1')">Show answer</button>
+          <div class="answer" id="chem2a1">Acetone &lt; Benzaldehyde &lt; Acetaldehyde (steric + electronic effects: fewer/less bulky groups and no resonance stabilization of the carbonyl = more reactive)</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">How would you distinguish between an aldehyde and a ketone using Tollens' reagent?</div>
+          <button class="reveal-btn" onclick="toggleAns('chem2a2')">Show answer</button>
+          <div class="answer" id="chem2a2">Aldehydes give a silver mirror with ammoniacal AgNO₃ (Tollens' reagent), since they're easily oxidised; ketones don't react, since they resist oxidation under these conditions.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Arrange in increasing order of acidic strength: benzoic acid, p-nitrobenzoic acid, p-methoxybenzoic acid.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem2a3')">Show answer</button>
+          <div class="answer" id="chem2a3">p-methoxybenzoic acid &lt; benzoic acid &lt; p-nitrobenzoic acid (electron-donating −OMe lowers acidity, electron-withdrawing −NO₂ raises it)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('chem3')">
+        <div class="chapter-name">Chemical Kinetics</div>
+        <div class="leader"></div><div class="marks-badge">7</div>
+      </div>
+      <div class="chapter-note">Arrhenius equation numericals are formulaic once you've done two or three, high marks for the effort involved.</div>
+      <button class="try-btn" onclick="toggleQ('chem3')">Try a question</button>
+      <div class="mock-q" id="chem3">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">The rate constant of a reaction doubles when temperature increases from 300K to 310K. Estimate the activation energy.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem3a1')">Show answer</button>
+          <div class="answer" id="chem3a1">Using log(k2/k1) = Ea/2.303R × (1/T1 − 1/T2): log2 = Ea/(2.303×8.314) × (10/(300×310)) → Ea ≈ 53.6 kJ/mol</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">A first-order reaction has a rate constant of 0.0231 min⁻¹. Calculate its half-life.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem3a2')">Show answer</button>
+          <div class="answer" id="chem3a2">t½ = 0.693/k = 0.693/0.0231 = 30 min</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">The rate of a reaction increases 4 times when the concentration of the reactant is doubled. What is the order of the reaction?</div>
+          <button class="reveal-btn" onclick="toggleAns('chem3a3')">Show answer</button>
+          <div class="answer" id="chem3a3">rate = k[A]ⁿ. 4 = 2ⁿ → n = 2 (second order)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('chem4')">
+        <div class="chapter-name">Biomolecules</div>
+        <div class="leader"></div><div class="marks-badge">7</div>
+      </div>
+      <div class="chapter-note">Almost entirely definitional or comparison based: reliable marks for time invested, with no numericals to get wrong.</div>
+      <button class="try-btn" onclick="toggleQ('chem4')">Try a question</button>
+      <div class="mock-q" id="chem4">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Differentiate between fibrous and globular proteins, with one example of each.</div>
+          <button class="reveal-btn" onclick="toggleAns('chem4a1')">Show answer</button>
+          <div class="answer" id="chem4a1">Fibrous: thread-like, water-insoluble, structural role, e.g. keratin. Globular: coiled/spherical, water-soluble, functional role, e.g. insulin.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">How does RNA differ from DNA in terms of sugar and bases?</div>
+          <button class="reveal-btn" onclick="toggleAns('chem4a2')">Show answer</button>
+          <div class="answer" id="chem4a2">DNA has deoxyribose sugar with bases A, T, G, C. RNA has ribose sugar with bases A, U, G, C (uracil replaces thymine).</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">What is invert sugar, and why is it called that?</div>
+          <button class="reveal-btn" onclick="toggleAns('chem4a3')">Show answer</button>
+          <div class="answer" id="chem4a3">Invert sugar is the equimolar mixture of glucose and fructose formed on hydrolysis of sucrose. It's named for the inversion of optical rotation, from dextrorotatory sucrose to a net levorotatory mixture.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div class="subject-panel" id="panel-bio">
+    <div class="blueprint-note">Theory paper: 70 marks across 5 units. These four units cover 60 of those 70 marks.</div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('bio1')">
+        <div class="chapter-name">Genetics &amp; Evolution</div>
+        <div class="leader"></div><div class="marks-badge">20</div>
+      </div>
+      <div class="chapter-note">The single highest-weighted unit in Biology. Pedigree analysis and Mendelian cross problems are near-guaranteed every year.</div>
+      <button class="try-btn" onclick="toggleQ('bio1')">Try a question</button>
+      <div class="mock-q" id="bio1">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">State Mendel's Law of Independent Assortment with a suitable example.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio1a1')">Show answer</button>
+          <div class="answer" id="bio1a1">Different allele pairs segregate independently during gamete formation. In a dihybrid cross (RRYY × rryy for round-yellow vs wrinkled-green peas), the F2 generation shows a 9:3:3:1 ratio, since shape and colour genes assort independently.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">A colourblind man marries a woman who is a carrier for colourblindness. What is the probability their son will be colourblind?</div>
+          <button class="reveal-btn" onclick="toggleAns('bio1a2')">Show answer</button>
+          <div class="answer" id="bio1a2">Colourblindness is X-linked recessive. Father is XᶜY, mother is XᶜXᶜ (carrier is XᶜX). Sons receive the Y from their father and one X from their mother, so 50% of sons will be colourblind.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Differentiate between homologous and analogous organs, with one example each.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio1a3')">Show answer</button>
+          <div class="answer" id="bio1a3">Homologous organs share basic structure and common ancestry but differ in function, e.g. forelimbs of humans and whales. Analogous organs have similar function but different structure and no common ancestry, e.g. wings of butterflies and birds.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('bio2')">
+        <div class="chapter-name">Reproduction</div>
+        <div class="leader"></div><div class="marks-badge">16</div>
+      </div>
+      <div class="chapter-note">Spans plant and human reproduction plus reproductive health. It's diagram heavy, and process-sequence questions repeat often.</div>
+      <button class="try-btn" onclick="toggleQ('bio2')">Try a question</button>
+      <div class="mock-q" id="bio2">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">What is double fertilisation in flowering plants? Name the two fusions involved.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio2a1')">Show answer</button>
+          <div class="answer" id="bio2a1">One male gamete fuses with the egg cell to form the zygote (syngamy); the other fuses with two polar nuclei to form the triploid primary endosperm nucleus (triple fusion).</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Define parthenogenesis and give one example.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio2a2')">Show answer</button>
+          <div class="answer" id="bio2a2">Development of an egg into a new individual without fertilisation, e.g. drone honeybees develop from unfertilised eggs.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">What is amniocentesis, and why is its use for sex determination legally banned in India?</div>
+          <button class="reveal-btn" onclick="toggleAns('bio2a3')">Show answer</button>
+          <div class="answer" id="bio2a3">Amniocentesis tests the chromosomal pattern in amniotic fluid, originally intended to detect genetic disorders. It's banned for sex determination because of widespread misuse leading to female foeticide.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('bio3')">
+        <div class="chapter-name">Biology &amp; Human Welfare</div>
+        <div class="leader"></div><div class="marks-badge">12</div>
+      </div>
+      <div class="chapter-note">Covers human disease and microbes in welfare. It's largely descriptive, and reliable if you know the correct terms and examples.</div>
+      <button class="try-btn" onclick="toggleQ('bio3')">Try a question</button>
+      <div class="mock-q" id="bio3">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Name the causative organism of malaria and its vector. Which stage of the parasite infects RBCs?</div>
+          <button class="reveal-btn" onclick="toggleAns('bio3a1')">Show answer</button>
+          <div class="answer" id="bio3a1">Caused by Plasmodium (e.g. P. vivax), transmitted by the female Anopheles mosquito. Merozoites, released from the liver, are the stage that infects red blood cells.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">What is the difference between innate and acquired immunity?</div>
+          <button class="reveal-btn" onclick="toggleAns('bio3a2')">Show answer</button>
+          <div class="answer" id="bio3a2">Innate immunity is non-specific and present from birth (skin, mucus, phagocytes). Acquired immunity is specific, develops after exposure to a pathogen, and has memory, mediated by B and T lymphocytes.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Name the microorganism used in producing Swiss cheese and describe its effect.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio3a3')">Show answer</button>
+          <div class="answer" id="bio3a3">Propionibacterium sharmanii. It releases CO₂ during fermentation, which creates the large holes characteristic of Swiss cheese.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('bio4')">
+        <div class="chapter-name">Biotechnology</div>
+        <div class="leader"></div><div class="marks-badge">12</div>
+      </div>
+      <div class="chapter-note">Principles and applications, terminology heavy: get the standard tools and vocabulary right, and most questions become straightforward.</div>
+      <button class="try-btn" onclick="toggleQ('bio4')">Try a question</button>
+      <div class="mock-q" id="bio4">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">What are restriction enzymes? Name one commonly used example.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio4a1')">Show answer</button>
+          <div class="answer" id="bio4a1">Restriction enzymes are molecular scissors that cut DNA at specific palindromic recognition sequences, e.g. EcoRI.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Name the molecular scissors and the molecular vehicle used in recombinant DNA technology.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio4a2')">Show answer</button>
+          <div class="answer" id="bio4a2">Molecular scissors: a restriction endonuclease, e.g. EcoRI. Molecular vehicle: a vector that carries the desired DNA into the host cell, e.g. the plasmid pBR322.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Name one application of biotechnology in agriculture and briefly explain how it helps.</div>
+          <button class="reveal-btn" onclick="toggleAns('bio4a3')">Show answer</button>
+          <div class="answer" id="bio4a3">Bt cotton: a gene from Bacillus thuringiensis is inserted into the cotton plant, producing a toxin that kills bollworm larvae and reduces the need for chemical pesticides.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATHS -->
+  <div class="subject-panel" id="panel-math">
+    <div class="blueprint-note">Theory paper: 80 marks. Calculus alone is roughly 35 of those 80, by far the largest single block in the subject.</div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('math1')">
+        <div class="chapter-name">Integrals</div>
+        <div class="leader"></div><div class="marks-badge">9</div>
+      </div>
+      <div class="chapter-note">Integration by parts and definite integral properties are the two recurring question types.</div>
+      <button class="try-btn" onclick="toggleQ('math1')">Try a question</button>
+      <div class="mock-q" id="math1">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Evaluate ∫ x·eˣ dx</div>
+          <button class="reveal-btn" onclick="toggleAns('math1a1')">Show answer</button>
+          <div class="answer" id="math1a1">By parts (u=x, dv=eˣdx): x·eˣ − ∫eˣ dx = x·eˣ − eˣ + C = eˣ(x−1) + C</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Evaluate ∫₀^(π/2) sin²x dx</div>
+          <button class="reveal-btn" onclick="toggleAns('math1a2')">Show answer</button>
+          <div class="answer" id="math1a2">Using sin²x = (1−cos2x)/2: ∫ = [x/2 − sin2x/4] from 0 to π/2 = π/4</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Evaluate ∫ dx / (x² + 4x + 13)</div>
+          <button class="reveal-btn" onclick="toggleAns('math1a3')">Show answer</button>
+          <div class="answer" id="math1a3">Complete the square: x²+4x+13 = (x+2)²+9. ∫dx/((x+2)²+3²) = (1/3)tan⁻¹((x+2)/3) + C</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('math2')">
+        <div class="chapter-name">Continuity &amp; Differentiability</div>
+        <div class="leader"></div><div class="marks-badge">9</div>
+      </div>
+      <div class="chapter-note">Foundational for the rest of Calculus. Weak here means slower everywhere else in the unit, not just this chapter.</div>
+      <button class="try-btn" onclick="toggleQ('math2')">Try a question</button>
+      <div class="mock-q" id="math2">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Check the continuity of f(x) = (sin 3x)/x for x≠0, f(0)=3, at x=0.</div>
+          <button class="reveal-btn" onclick="toggleAns('math2a1')">Show answer</button>
+          <div class="answer" id="math2a1">lim(x→0) sin3x/x = 3 (standard limit, multiply/divide by 3). Since limit = f(0) = 3, f is continuous at x=0.</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">If y = e^(x sinx), find dy/dx.</div>
+          <button class="reveal-btn" onclick="toggleAns('math2a2')">Show answer</button>
+          <div class="answer" id="math2a2">By the chain rule: dy/dx = e^(x sinx) × (sinx + x cosx)</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Find dy/dx if x² + y² = 25.</div>
+          <button class="reveal-btn" onclick="toggleAns('math2a3')">Show answer</button>
+          <div class="answer" id="math2a3">Differentiating implicitly: 2x + 2y(dy/dx) = 0 → dy/dx = −x/y</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head" onclick="toggleQ('math3')">
+        <div class="chapter-name">Differential Equations</div>
+        <div class="leader"></div><div class="marks-badge">7</div>
+      </div>
+      <div class="chapter-note">A handful of standard forms cover most questions, and recognising the type is half the marks.</div>
+      <button class="try-btn" onclick="toggleQ('math3')">Try a question</button>
+      <div class="mock-q" id="math3">
+        <div class="q-block">
+          <div class="qlabel">Mock Question 1</div>
+          <div class="qtext">Solve dy/dx + y = e⁻ˣ</div>
+          <button class="reveal-btn" onclick="toggleAns('math3a1')">Show answer</button>
+          <div class="answer" id="math3a1">Linear DE, IF = e^∫1dx = eˣ. y·eˣ = ∫eˣ·e⁻ˣ dx = x + C → y = (x+C)e⁻ˣ</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 2</div>
+          <div class="qtext">Solve dy/dx = (1+y²)/(1+x²)</div>
+          <button class="reveal-btn" onclick="toggleAns('math3a2')">Show answer</button>
+          <div class="answer" id="math3a2">Separate variables: dy/(1+y²) = dx/(1+x²). Integrating: tan⁻¹y = tan⁻¹x + C</div>
+        </div>
+        <div class="q-block">
+          <div class="qlabel">Mock Question 3</div>
+          <div class="qtext">Find the order and degree of (d²y/dx²)³ + (dy/dx)² = 0</div>
+          <button class="reveal-btn" onclick="toggleAns('math3a3')">Show answer</button>
+          <div class="answer" id="math3a3">Order = 2 (highest derivative present is the second derivative). Degree = 3 (power of the highest-order derivative term, once the equation is a polynomial in derivatives).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="capture">
+    <h3>Screenshot this before revision starts</h3>
+    <p>Or send it to whoever's checking your study time. It's the board's own weightage, not a Telegram forward or someone's opinion.</p>
+    <div class="capture-form" id="captureForm">
+      <input type="text" id="captureInput" placeholder="WhatsApp number or email">
+      <button onclick="submitCapture()">Send full PDF</button>
+    </div>
+    <div class="capture-success" id="captureSuccess">✓ Saved. Check your inbox in a moment.</div>
+  </div>
+
+  <footer class="meta">
+    Weightage based on the CBSE 2025-26 marking scheme blueprint, cross-checked across the current sample paper cycle. Unit splits can shift year to year, so always confirm against your school's latest circular before finalising a revision plan.<br><br>
+    A CuePrep prototype for Class 12 CBSE Science stream students.
+  </footer>
+
+</div></div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.subject-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.subj).classList.add('active');
+  });
+});
+
+function toggleQ(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function toggleAns(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function submitCapture(){
+  const val = document.getElementById('captureInput').value.trim();
+  if(!val){ return; }
+  document.getElementById('captureForm').style.display='none';
+  document.getElementById('captureSuccess').classList.add('open');
+}
+</script>
+</body>
+</html>
